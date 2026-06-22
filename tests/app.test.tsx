@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import * as Gtk from "@gtkx/ffi/gtk";
 import { cleanup, render, screen } from "@gtkx/testing";
-import App from "../src/app.js";
+import App from "../src/app/app.js";
 
 afterEach(async () => {
     await cleanup();

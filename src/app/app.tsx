@@ -1,6 +1,6 @@
 import * as Gtk from "@gtkx/ffi/gtk";
 import {
-    AdwApplicationWindow, AdwHeaderBar, AdwStatusPage,
+    AdwApplicationWindow, AdwHeaderBar, AdwNavigationSplitView, AdwNavigationView, AdwStatusPage,
     AdwToolbarView,
     GtkApplicationWindow,
     GtkBox,
@@ -11,42 +11,49 @@ import {
 import { useState } from "react";
 import {Provider} from "react-redux";
 import {store} from "../service/Store.js";
+import LiteSideNavigation from "./navigation/LiteSideNavigation.js";
+import LiteStackNavigation from "./navigation/LiteStackNavigation.js";
 
 export const App = () => {
     const [count, setCount] = useState(0);
 
     return (
         <Provider store={store}>
-            <AdwApplicationWindow title="Dock Crate Lite" defaultWidth={800} defaultHeight={600} onClose={quit}>
+            <AdwApplicationWindow
+                title="Dock Crate Lite"
+                maximized
+                defaultWidth={1280}
+                defaultHeight={800}
+                onClose={quit}
+            >
                 <AdwToolbarView>
+                    {/*Top bar shadow effect?*/}
                     <AdwToolbarView.AddTopBar>
-                        <AdwHeaderBar />
+                        <AdwHeaderBar>
+                            <AdwHeaderBar.PackStart>
+                                <GtkButton iconName="list-add-symbolic" tooltipText="New Note (Ctrl+N)" onClicked={() => console.log("Add")} />
+                            </AdwHeaderBar.PackStart>
+                        </AdwHeaderBar>
                     </AdwToolbarView.AddTopBar>
-                    <AdwStatusPage
-                        vexpand
-                        iconName="document-edit-symbolic"
-                        title="No Containers"
-                        description="Dock crate lite"
-                    />
+                    <AdwNavigationSplitView
+                        sidebarWidthFraction={0.3}
+                        minSidebarWidth={200}
+                        maxSidebarWidth={350}
+                    >
+                        <AdwNavigationSplitView.Page id="sidebar">
+                            <LiteSideNavigation />
+                        </AdwNavigationSplitView.Page>
+                        <AdwNavigationSplitView.Page id="content">
+                            <LiteStackNavigation />
+                            {/*<AdwStatusPage*/}
+                            {/*    vexpand*/}
+                            {/*    iconName="document-edit-symbolic"*/}
+                            {/*    title="No Container Apps"*/}
+                            {/*    description="Press + to create your first note"*/}
+                            {/*/>*/}
+                        </AdwNavigationSplitView.Page>
+                    </AdwNavigationSplitView>
                 </AdwToolbarView>
-                {/*<GtkBox*/}
-                {/*    orientation={Gtk.Orientation.VERTICAL}*/}
-                {/*    spacing={20}*/}
-                {/*    marginTop={40}*/}
-                {/*    marginBottom={40}*/}
-                {/*    marginStart={40}*/}
-                {/*    marginEnd={40}*/}
-                {/*    valign={Gtk.Align.CENTER}*/}
-                {/*    halign={Gtk.Align.CENTER}*/}
-                {/*>*/}
-                {/*    <GtkLabel label="Welcome to GTKX!" cssClasses={["title-1"]} />*/}
-                {/*    <GtkLabel label={`Count: ${count}`} cssClasses={["title-2"]} />*/}
-                {/*    <GtkButton*/}
-                {/*        label="Increment"*/}
-                {/*        onClicked={() => setCount((c) => c + 1)}*/}
-                {/*        cssClasses={["suggested-action", "pill"]}*/}
-                {/*    />*/}
-                {/*</GtkBox>*/}
             </AdwApplicationWindow>
         </Provider>
 

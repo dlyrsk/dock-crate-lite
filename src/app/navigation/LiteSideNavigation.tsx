@@ -10,6 +10,7 @@ export default function LiteSideNavigation() {
 					</AdwHeaderBar.PackEnd>
 				</AdwHeaderBar>
 			</AdwToolbarView.AddTopBar>
+			{/* scroll view? */}
 			<GtkLabel label="Sidebar content" />
 		</AdwToolbarView>
 	);
